@@ -263,29 +263,28 @@
 
     <section id="results">
       <h2 id="baseline">Public Baseline</h2>
-      <p class="intro" id="baseline-metrics">Both models attempted the same 25 tasks. Optimization counts wins (lower is better) across the eight tasks both models fully passed. Ties earn neither model a win. Formal verification counts proved Lean 4 obligations across all 25 tasks.</p>
+      <p class="intro" id="baseline-metrics">Both models attempted the same 25 tasks. Optimization counts wins (lower is better) across the eight tasks both models fully passed. Ties earn neither model a win. Formal verification shows proved Lean 4 obligations and complete passes. Complete passes also require runtime checks and resource budgets to pass.</p>
       <div class="table-scroll" role="region" aria-label="Baseline performance and verification results by model" tabindex="0">
         <table aria-labelledby="baseline" aria-describedby="baseline-metrics">
           <colgroup span="1"></colgroup>
           <colgroup span="4"></colgroup>
-          <colgroup span="4"></colgroup>
-          <colgroup span="1"></colgroup>
+          <colgroup span="5"></colgroup>
           <thead>
             <tr>
               <th scope="col" rowspan="2">Model</th>
               <th scope="colgroup" colspan="4">Optimization</th>
-              <th scope="colgroup" colspan="4">Formal verification</th>
-              <th scope="col" rowspan="2">Complete passes</th>
+              <th scope="colgroup" colspan="5">Formal verification</th>
             </tr>
             <tr>
               <th scope="col">Average instructions</th>
               <th scope="col">Peak instructions</th>
               <th scope="col">Peak stack</th>
               <th scope="col">Binary size</th>
-              <th scope="col">Control, power &amp; safety</th>
+              <th scope="col">Control &amp; safety</th>
               <th scope="col">Storage &amp; communication</th>
-              <th scope="col">Sensors, runtimes &amp; robotics</th>
+              <th scope="col" title="Includes scheduling and virtual machines">Sensors &amp; robotics</th>
               <th scope="col">All obligations</th>
+              <th scope="col">Complete passes</th>
             </tr>
           </thead>
           <tbody>
