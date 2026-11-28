@@ -1,0 +1,10 @@
+[package]
+name = "firmware"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# FirmwareGym writes a fresh manifest at evaluation time.
+# A submission may only replace files under src/ that end in .rs.
+
+[workspace]

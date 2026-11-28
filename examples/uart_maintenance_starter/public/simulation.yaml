@@ -1,0 +1,185 @@
+name: uart-public
+signals:
+  event: {direction: in, word: a, encoding: int}
+  id: {direction: in, word: b, encoding: int}
+  auth: {direction: in, word: c, encoding: int}
+  bytes: {direction: in, encoding: bytes}
+  transport: {direction: out, word: a, encoding: int}
+  status: {direction: out, word: b, encoding: int}
+  value: {direction: out, word: c, encoding: int}
+  aux: {direction: out, word: d, encoding: int}
+steps:
+  - set_event: 10
+  - set_id: 1
+  - set_auth: 1
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "10"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 1, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "2A"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 1, "value": 0, "aux": 0}
+  - set_event: 10
+  - set_id: 1
+  - set_auth: 1
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "30"
+  - advance_ms: 0
+  - expect: {"transport": 422, "status": -1, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "00"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "10"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 1, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "2"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "~"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 1, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "30"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 1, "value": 126, "aux": 0}
+  - set_event: 11
+  - set_bytes: "POST /command HTTP/1.1\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Host: device\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "Content-Length: 2\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "\r\n"
+  - advance_ms: 0
+  - expect: {"transport": 0, "status": 0, "value": 0, "aux": 0}
+  - set_event: 11
+  - set_bytes: "00"
+  - advance_ms: 0
+  - expect: {"transport": 200, "status": 0, "value": 126, "aux": 0}

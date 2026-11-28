@@ -101,3 +101,28 @@ def allKeys : List I32 :=
     8#i32, 9#i32, 10#i32, 11#i32, 12#i32, 13#i32, 14#i32, 15#i32]
 
 end NorFlashSpec
+
+namespace NorFlashSpec
+
+open Aeneas Aeneas.Std Result firmware
+
+def putCommit (w : World) (key value : I32) : Option World := do
+  let staged ← expectReply w 1#i32 key value 0
+  expectReply staged 2#i32 0#i32 0#i32 1
+
+def writeAndReboot (w : World) : List (I32 × I32) → Option (List Keys)
+  | [] => some []
+  | (key, value) :: rest => do
+    let committed ← putCommit w key value
+    let recovered ← boot committed.2
+    let values ← observe recovered allKeys
+    let tail ← writeAndReboot recovered rest
+    some (values :: tail)
+
+def expectedWrites (keys : Keys) : List (I32 × I32) → List Keys
+  | [] => []
+  | (key, value) :: rest =>
+    let next := keys.set key.val.toNat (some value.val)
+    next :: expectedWrites next rest
+
+end NorFlashSpec

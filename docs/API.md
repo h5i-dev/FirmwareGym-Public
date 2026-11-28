@@ -55,7 +55,12 @@ Jobs start as `queued`, then become `running`. Terminal states are `completed`, 
 - Files must live under `src/` and end with `.rs` (`src/lib.rs` required; up to 16 files, max 64 KiB/file, 256 KiB total).
 - Submissions must be safe `#![no_std]` Rust (`-F unsafe-code` enforced; `unsafe`, `extern`, compile-time host exfiltration macros such as `include_str!`/`env!`, and linker attributes such as `#[link_section]`/`#[no_mangle]` are rejected with `400 Bad Request`).
 
-For formal credit, pass `proof` as the UTF-8 contents of one Lean module (up to 256 KiB). Import `Firmware` and `Spec` as required by the task and implement each fixed theorem as `FirmwareGymSubmission.<id>`. Keep the statement unchanged. Put any helper definitions and lemmas in the same module. The grader extracts `Firmware` from the submitted Rust for the Cortex-M target used by Renode. A theorem that depends on `sorry` cannot earn credit. See the [sample proof template](../examples/overcurrent_starter/proofs/Submission.lean).
+For formal credit, pass `proof` as the UTF-8 contents of one Lean module (up to 256 KiB). Import `Firmware` and `Spec` as required by the task and implement each fixed theorem as `FirmwareGymSubmission.<id>`. Keep the statement unchanged. Put any helper definitions and lemmas in the same module. The grader extracts `Firmware` from the submitted Rust for the Cortex-M target used by Renode. A theorem that depends on `sorry` cannot earn credit.
+
+The public samples show how to structure the Rust and Lean submission for
+[Overcurrent Trip Latch](../examples/overcurrent_starter/),
+[NOR flash store](../examples/flash_kv_nor_starter/), and
+[UART Maintenance Session](../examples/uart_maintenance_starter/).
 
 ### `Evaluation` Response Schema
 

@@ -2,6 +2,10 @@
 
 FirmwareGym L4 task ID `flash-kv-store-nor`. Implement a 16-key store with staged batches of at most four distinct keys. Reads see committed values. An acknowledged commit survives a reboot. If power fails before a reply, recovery must return the entire old or new map. Rebooting again must recover the same map.
 
+The fixed contracts also require acknowledged writes to survive repeated reboots.
+The workload can write arbitrary valid keys up to 32 times and reads back
+the entire store after each restart.
+
 The evaluator retains four 160-byte NOR blocks across a power cut and resets firmware RAM. Each byte program and block erase is atomic. A cut can occur after the operation takes effect and before the firmware receives completion. Programming may only clear bits. The grader checks bounded command I/O and wear distribution under sustained writes.
 
 ## Mailbox

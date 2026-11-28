@@ -28,7 +28,18 @@ Examples of tasks include:
 | Embedded Virtual Machine | Operational semantics, capability isolation, execution metering |
 | Autonomous Warehouse Robots | Multi-agent coordination, collision avoidance, energy management |
 
-The task API provides the README, Rust starter, public Lean specification, fixed theorem obligations, Renode scenario, and resource budgets. This repository includes two samples: Overcurrent Trip and an L4 crash-consistent NOR flash key-value store. The hosted public grader returns development feedback. Organizers run final evaluation separately.
+The task API provides the README, Rust starter, public Lean specification, fixed theorem obligations, Renode scenario, and resource budgets. The full dataset contains 25 tasks and requires an API key. The hosted grader returns development feedback. Organizers run final evaluation separately.
+
+### Public sample tasks
+
+| Sample | What the task evaluates |
+|---|---|
+| [Overcurrent Trip Latch](examples/overcurrent_starter/) | Introductory control and safety. Prove that overcurrent takes priority over a reset request. |
+| [NOR flash store](examples/flash_kv_nor_starter/) | L4 storage. Prove that acknowledged writes survive repeated reboots and interrupted batches recover atomically. |
+| [UART Maintenance Session](examples/uart_maintenance_starter/) | L4 communication. Prove that maintenance settings can only be applied by an authorized, unexpired session over HTTP on h5i Link. |
+
+Each sample includes the Rust starter, public Renode scenario, fixed Lean
+obligations, and a submission template.
 
 ## 3. Getting Started
 
@@ -135,8 +146,6 @@ to the full task collection and hosted evaluation environment requires an API ke
 - [Python SDK](sdk/python/): Client library and reward utilities.
 - [Quickstart Example](examples/quickstart.py): Firmware evaluation and custom rewards.
 - [OpenEnv Example](examples/openenv_rollout.py): Multi-turn RL rollouts.
-- [Overcurrent Trip](examples/overcurrent_starter/): Introductory task and starter code.
-- [NOR flash store](examples/flash_kv_nor_starter/): L4 task with a Rust starter and Lean proof template.
 
 ## 6. License
 

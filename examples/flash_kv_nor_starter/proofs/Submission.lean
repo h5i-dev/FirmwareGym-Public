@@ -6,6 +6,17 @@ namespace FirmwareGymSubmission
 
 section
 
+open Aeneas Aeneas.Std Result firmware NorFlashSpec
+
+theorem acknowledged_writes_survive_reboots (writes : List (I32 × I32)) (hBound : writes.length ≤ 32)
+    (hKeys : ∀ entry ∈ writes, 0 ≤ entry.1.val ∧ entry.1.val < 16) :
+    (boot erased >>= fun initial => writeAndReboot initial writes) =
+      some (expectedWrites (List.replicate 16 none) writes) := by
+  sorry
+end
+
+section
+
 open Aeneas Aeneas.Std Result firmware
 
 theorem invalid_command_is_rejected (i : Inputs) (h : i.a = 999#i32) :
